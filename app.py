@@ -1,0 +1,25 @@
+import streamlit as st
+from textblob import TextBlob
+
+st.title("Sentiment Analysis App")
+
+st.divider()
+
+st.write("Enter a sentence to analyze its sentiment.")
+
+user_input = st.text_input("Enter your sentence: ")
+
+if user_input:
+    blob = TextBlob(user_input)
+    sentiment = blob.sentiment.polarity
+
+    if sentiment > 0:
+        st.write("Sentiment is Positive 😊")
+
+    elif sentiment < 0:
+        st.write("Sentiment is Negative 😞")
+
+    else:
+        st.write("Sentiment is Neutral 😐")
+    
+    st.write(f"Sentiment Score: {sentiment}")
